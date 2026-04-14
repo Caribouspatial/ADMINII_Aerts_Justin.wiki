@@ -123,16 +123,7 @@ Exemple de sortie des logs avec le format personnalisé :
  
 Le champ `[host]` permet de distinguer clairement les requêtes destinées à `www` de celles destinées à `blog`.
  
-## 1.4 Validation du service web de base
  
-| Commande | Résultat attendu | Résultat obtenu |
-|---|---|---|
-| `curl http://www.l1-5.ephec-ti.be` | Page d'accueil Groupe L1-5 |
-| `curl http://blog.l1-5.ephec-ti.be` | Page Blog WoodyToys |
-| `dig CNAME blog.l1-5.ephec-ti.be` | CNAME → www.l1-5.ephec-ti.be |
-| `ping -c 3 www.l1-5.ephec-ti.be` | Réponse de 91.134.138.185 |
-| `docker logs -f tp5-web-1` | Champ [host] visible dans les logs |
-  
 ---
  
 # 2. Site web dynamique
