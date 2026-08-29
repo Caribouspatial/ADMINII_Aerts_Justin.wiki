@@ -1,7 +1,7 @@
 # Rapport de résolution de bug
 
-- **Auteurs du rapport :Aerts Justin
-- **Lien vers l'issue GitHub du bug considéré : https://github.com/Caribouspatial/ADMINII_Aerts_Justin/issues/1
+- Auteurs du rapport :Aerts Justin
+- Lien vers l'issue GitHub du bug considéré : https://github.com/Caribouspatial/ADMINII_Aerts_Justin/issues/1
 
 ## 1. Retour sur la reproduction du bug
 
@@ -15,7 +15,7 @@ Symptômes et étapes rapportés dans le bug report d'origine, à reproduire et 
 
 ### Symptôme 1: Le conteneur ne démarre pas et s'éteint silencieusement
 
-- **Schéma** 
+- Schéma 
 
   ```
   /troubleshooting
