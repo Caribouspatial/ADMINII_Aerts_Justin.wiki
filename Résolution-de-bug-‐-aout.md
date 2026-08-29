@@ -1,6 +1,6 @@
 # Rapport de résolution de bug
 
-- Auteurs du rapport :Aerts Justin
+- Auteur du rapport : Aerts Justin
 - Lien vers l'issue GitHub du bug considéré : https://github.com/Caribouspatial/ADMINII_Aerts_Justin/issues/1
 
 ## 1. Retour sur la reproduction du bug
@@ -37,7 +37,7 @@ Symptômes et étapes rapportés dans le bug report d'origine, à reproduire et 
 - Le conteneur n'apparaît pas dans `docker ps` mais apparaît dans `docker ps -a` avec le statut ` Exited (1)`.
 - **Conclusion :** la construction du container se fait, mais il casse au démarage.
 
-### Symptôme 2: Le log docker a une nouvelle entrée
+### Symptôme 2: Le log docker a une nouvelle entrée.
 
 - **Commande :**
   ```
@@ -45,7 +45,7 @@ Symptômes et étapes rapportés dans le bug report d'origine, à reproduire et 
   ```
 <img width="1912" height="757" alt="image" src="https://github.com/user-attachments/assets/8e912b52-1a3a-4bc5-9710-052cf9fae1fa" />
 
-- **Conclusion :** le problème doit être lié avec la configuration du fichier named.conf que l'on a créer.
+- **Conclusion :** le problème doit être lié avec la configuration du fichier named.conf que l'on a créé.
 
 ### Validation de l'hypothèse via `named-checkconf`
 
@@ -53,17 +53,18 @@ Symptômes et étapes rapportés dans le bug report d'origine, à reproduire et 
 
   ```
   docker run -it --rm --entrypoint /bin/sh --mount type=bind,source=$(pwd)/named.conf,target=/etc/bind/named.conf internetsystemsconsortium/bind9:9.18
-  Puis dans le conteneur:
+  
+  Puis dans le conteneur :
   /# named-checkconf /etc/bind/named.conf
   ```
 
 <img width="1917" height="110" alt="image" src="https://github.com/user-attachments/assets/5286d2c8-3608-4d72-8222-d6942de38dd3" />
 
-- **Conclusion :** la ligne 3 du fichier `named.conf` (l'option `versions "not currently available";` qui fait partie de la configuration donnée dans le TP 4) n'est pas reconnue par cette version de BIND9 et casse le démarrage.
+- **Conclusion :** la ligne 3 du fichier `named.conf` (l'option `versions "not currently available";` qui fait partie de la configuration donnée dans le TP 4) n'est pas reconnue par cette version de BIND9 et casse au démarrage.
 
 ## 3. Explication du problème
 
-Le fichier `named.conf`` contient l'option `versions "not currently available";`, qui n'est pas une option supportée par la version 9.18 de BIND9 utilisée dans l'image `internetsystemsconsortium/bind9:9.18`. Le parseur de configuration rejette le fichier entier et le processus `named` se termine immédiatement avec un code d'erreur (`Exited (1)`), sans qu'aucun service DNS ne soit jamais réellement lancé. C'est pourquoi le conteneur apparaît comme créé (`docker ps -a`) mais jamais comme actif (`docker ps`).
+Le fichier `named.conf`` contient l'option `versions "not currently available";`, qui n'est pas une option supportée par la version 9.18 de BIND9 utilisée dans l'image `internetsystemsconsortium/bind9:9.18`. Le parseur de configuration rejette le fichier entier et le processus `named` se termine immédiatement avec un code d'erreur (`Exited (1)`), sans qu'aucun service DNS ne soit réellement lancé. C'est pourquoi le conteneur apparaît comme créé (`docker ps -a`) mais jamais comme actif (`docker ps`).
 
 ## 4. Correction du bug
 
